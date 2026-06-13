@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRJU 1000 — Corrections Scenario: Sentencing Perspectives</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F3EEE4;
+    --card: #FFFFFF;
+    --legal-pad: #FFFCE8;
+    --legal-rule: #CFE0EC;
+    --legal-margin: #C96A5E;
+    --ink: #2B2A28;
+    --ink-soft: #6E665D;
+    --brass: #A8763E;
+    --rule-soft: #E4DCCB;
+
+    --judge: #2C3E50;       --judge-bg: #E9EEF2;
+    --defense: #2F6F62;     --defense-bg: #E7F1EE;
+    --victim: #8B3A4A;      --victim-bg: #F6EAEC;
+    --corrections: #8A6D1F; --corrections-bg: #F5EFDF;
+
+    --role-color: var(--judge);
+    --role-bg: var(--judge-bg);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    background-image: radial-gradient(circle at 1px 1px, rgba(0,0,0,0.035) 1px, transparent 0);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font-family: 'DM Sans', Arial, sans-serif;
+    line-height: 1.6;
+    padding: 32px 16px 64px;
+  }
+
+  .app { max-width: 760px; margin: 0 auto; }
+
+  /* ── MASTHEAD ───────────────────────────────────────────── */
+  .masthead { text-align: center; margin-bottom: 28px; }
+  .masthead .eyebrow {
+    font-family: 'Special Elite', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin: 0 0 10px 0;
+  }
+  .masthead h1 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 34px;
+    margin: 0 0 8px 0;
+    color: var(--ink);
+  }
+  .masthead .dek {
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ── PROGRESS ───────────────────────────────────────────── */
+  .progress {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin: 28px 0 24px 0;
+    border-collapse: collapse;
+  }
+  .progress .step {
+    display: table-cell;
+    text-align: center;
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #B7AE9E;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #E4DCCB;
+    transition: color 0.3s ease, border-color 0.3s ease;
+  }
+  .progress .step .num {
+    display: block;
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 20px;
+    margin-bottom: 4px;
+    letter-spacing: 0;
+  }
+  .progress .step.active,
+  .progress .step.done {
+    color: var(--ink);
+    border-bottom-color: var(--brass);
+  }
+
+  /* ── SCREENS ────────────────────────────────────────────── */
+  .screen { display: none; animation: fadeIn 0.45s ease; }
+  .screen.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── CASE FILE COVER (Screen 1) ────────────────────────── */
+  .cover {
+    background: var(--card);
+    border: 1px solid var(--rule-soft);
+    border-radius: 4px;
+    box-shadow: 0 10px 28px rgba(43,42,40,0.08), 0 1px 0 rgba(43,42,40,0.04);
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .cover .tab {
+    background: var(--ink);
+    color: #F3EEE4;
+    font-family: 'Special Elite', monospace;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 9px 22px;
+    display: inline-block;
+    border-bottom-right-radius: 6px;
+  }
+  .cover .cover-body { padding: 36px 36px 40px; }
+  .cover .case-no {
+    font-family: 'Special Elite', monospace;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin: 0 0 18px 0;
+    letter-spacing: 1px;
+  }
+  .cover h2 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 30px;
+    margin: 0 0 6px 0;
+  }
+  .cover .charge {
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin: 0 0 22px 0;
+  }
+  .cover p.lead { font-size: 15px; margin: 0 0 22px 0; }
+  .cover .stamp-corner {
+    position: absolute;
+    top: 28px;
+    right: -10px;
+    transform: rotate(11deg);
+    border: 2px solid var(--legal-margin);
+    color: var(--legal-margin);
+    font-family: 'Special Elite', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 4px;
+    opacity: 0.55;
+  }
+
+  /* ── BUTTONS ────────────────────────────────────────────── */
+  .btn {
+    display: inline-block;
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    border: none;
+    border-radius: 4px;
+    padding: 13px 26px;
+    cursor: pointer;
+    background-color: var(--ink);
+    color: #FFFDF8;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(43,42,40,0.18); }
+  .btn:active { transform: translateY(0); }
+  .btn.btn-secondary {
+    background-color: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--rule-soft);
+  }
+  .btn[disabled] {
+    background-color: #D9D2C4;
+    color: #A39C8E;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+  .btn-row { margin-top: 28px; display: block; }
+  .btn-row .btn + .btn { margin-left: 12px; }
+
+  /* ── LEGAL PAD (Screen 2: case file contents) ──────────── */
+  .legal-pad {
+    background-color: var(--legal-pad);
+    background-image:
+      linear-gradient(to right, transparent 54px, var(--legal-margin) 54px, var(--legal-margin) 56px, transparent 56px),
+      repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--legal-rule) 31px, var(--legal-rule) 33px);
+    background-repeat: no-repeat, repeat;
+    background-size: 100% 100%, 100% 33px;
+    border: 1px solid var(--rule-soft);
+    border-radius: 4px;
+    box-shadow: 0 10px 28px rgba(43,42,40,0.08);
+    padding: 28px 28px 28px 76px;
+  }
+  .legal-pad h2 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 24px;
+    margin: 0 0 4px 0;
+  }
+  .legal-pad .case-no {
+    font-family: 'Special Elite', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin: 0 0 18px 0;
+    letter-spacing: 1px;
+  }
+  .legal-pad .doc-section { margin-bottom: 18px; }
+  .legal-pad .doc-section h3 {
+    font-family: 'Special Elite', monospace;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin: 0 0 6px 0;
+  }
+  .legal-pad .doc-section p {
+    margin: 0;
+    font-size: 14.5px;
+  }
+  .legal-pad .doc-section blockquote {
+    margin: 6px 0 0 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--legal-margin);
+    font-style: italic;
+    color: var(--ink);
+    font-size: 14.5px;
+  }
+  .legal-pad .doc-section .guideline-box {
+    display: inline-block;
+    background-color: rgba(168,118,62,0.12);
+    border: 1px solid rgba(168,118,62,0.35);
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 14px;
+    margin-top: 4px;
+  }
+
+  /* ── ROLE STAMP (Screen 3 reveal) ──────────────────────── */
+  .assignment-wrap { text-align: center; margin-bottom: 22px; }
+  .assignment-wrap .assigned-label {
+    font-family: 'Special Elite', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 14px 0;
+  }
+  .stamp {
+    display: inline-block;
+    border: 3px solid var(--role-color);
+    color: var(--role-color);
+    border-radius: 8px;
+    padding: 14px 30px;
+    transform: rotate(-4deg) scale(1);
+    animation: stampDown 0.5s cubic-bezier(.2,1.6,.4,1);
+  }
+  .stamp .role-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 26px;
+    display: block;
+    line-height: 1.1;
+  }
+  .stamp .role-sub {
+    font-family: 'Special Elite', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 4px;
+    opacity: 0.75;
+  }
+  @keyframes stampDown {
+    0%   { opacity: 0; transform: rotate(-4deg) scale(2.4); }
+    60%  { opacity: 1; transform: rotate(-4deg) scale(0.92); }
+    100% { opacity: 1; transform: rotate(-4deg) scale(1); }
+  }
+
+  .role-brief {
+    background-color: var(--role-bg);
+    border-left: 5px solid var(--role-color);
+    border-radius: 4px;
+    padding: 18px 22px;
+    margin-bottom: 22px;
+  }
+  .role-brief h3 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 19px;
+    margin: 0 0 8px 0;
+    color: var(--role-color);
+  }
+  .role-brief p { margin: 0; font-size: 15px; }
+
+  details.recap {
+    margin-bottom: 24px;
+    border: 1px solid var(--rule-soft);
+    border-radius: 4px;
+    background-color: var(--card);
+  }
+  details.recap summary {
+    cursor: pointer;
+    padding: 12px 18px;
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ink);
+    list-style: none;
+  }
+  details.recap summary::-webkit-details-marker { display: none; }
+  details.recap summary::before {
+    content: "▸ ";
+    color: var(--brass);
+  }
+  details.recap[open] summary::before { content: "▾ "; }
+  details.recap .recap-body {
+    padding: 0 18px 16px 18px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  details.recap .recap-body p { margin: 6px 0; }
+
+  /* ── PROMPTS (Screen 3) ─────────────────────────────────── */
+  .prompt {
+    background-color: var(--card);
+    border: 1px solid var(--rule-soft);
+    border-radius: 4px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+  .prompt .prompt-num {
+    font-family: 'Special Elite', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin: 0 0 4px 0;
+  }
+  .prompt h3 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 19px;
+    margin: 0 0 8px 0;
+  }
+  .prompt p.helper { font-size: 14px; color: var(--ink-soft); margin: 0 0 12px 0; }
+  .prompt textarea {
+    width: 100%;
+    min-height: 120px;
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    border: 1.5px solid var(--rule-soft);
+    border-radius: 4px;
+    padding: 12px 14px;
+    resize: vertical;
+  }
+  .prompt textarea:focus, .prompt select:focus, .prompt input:focus {
+    outline: 3px solid rgba(168,118,62,0.35);
+    border-color: var(--brass);
+  }
+  .prompt select {
+    width: 100%;
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    border: 1.5px solid var(--rule-soft);
+    border-radius: 4px;
+    padding: 10px 12px;
+    background-color: #FFFFFF;
+    margin-bottom: 12px;
+  }
+  .prompt input[type="text"] {
+    width: 100%;
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    border: 1.5px solid var(--rule-soft);
+    border-radius: 4px;
+    padding: 10px 12px;
+  }
+  .word-count {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    color: #B7AE9E;
+    margin-top: 6px;
+    transition: color 0.2s ease;
+  }
+  .word-count.met { color: var(--defense); font-weight: 700; }
+
+  /* ── REVIEW (Screen 4) ──────────────────────────────────── */
+  .review-card {
+    background-color: var(--card);
+    border: 1px solid var(--rule-soft);
+    border-radius: 4px;
+    box-shadow: 0 10px 28px rgba(43,42,40,0.08);
+    padding: 28px;
+    margin-bottom: 18px;
+  }
+  .review-card h2 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 24px;
+    margin: 0 0 4px 0;
+  }
+  .review-card .role-pill {
+    display: inline-block;
+    font-family: 'Special Elite', monospace;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--role-color);
+    border: 1.5px solid var(--role-color);
+    border-radius: 20px;
+    padding: 4px 14px;
+    margin-bottom: 18px;
+  }
+  .review-card textarea#summaryOutput {
+    width: 100%;
+    min-height: 320px;
+    font-family: 'Special Elite', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink);
+    border: 1.5px solid var(--rule-soft);
+    border-radius: 4px;
+    padding: 16px;
+    background-color: var(--legal-pad);
+    resize: vertical;
+  }
+  .copy-confirm {
+    display: inline-block;
+    margin-left: 14px;
+    font-size: 14px;
+    color: var(--defense);
+    font-weight: 700;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .copy-confirm.show { opacity: 1; }
+
+  .submission-note {
+    background-color: var(--corrections-bg);
+    border-left: 5px solid var(--corrections);
+    border-radius: 4px;
+    padding: 16px 20px;
+    font-size: 14.5px;
+  }
+  .submission-note strong { color: var(--corrections); }
+
+  /* ── RESPONSIVE ─────────────────────────────────────────── */
+  @media (max-width: 540px) {
+    .masthead h1 { font-size: 27px; }
+    .cover .cover-body, .legal-pad { padding: 22px; }
+    .legal-pad { padding-left: 22px; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--legal-rule) 31px, var(--legal-rule) 33px); background-size: 100% 33px; background-repeat: repeat; }
+    .progress .step .label { display: none; }
+    .progress .step .num { font-size: 16px; }
+  }
+
+  /* ── REDUCED MOTION ─────────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    .screen, .stamp { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="masthead">
+    <p class="eyebrow">CRJU 1000 &middot; Week 6 Engagement Activity</p>
+    <h1>Corrections Scenario: Sentencing Perspectives</h1>
+    <p class="dek">Read the case file. Receive your assignment. Argue a position &mdash; then step outside it.</p>
+  </div>
+
+  <div class="progress" id="progress">
+    <div class="step active" data-step="1"><span class="num">1</span><span class="label">Case File</span></div>
+    <div class="step" data-step="2"><span class="num">2</span><span class="label">Your Assignment</span></div>
+    <div class="step" data-step="3"><span class="num">3</span><span class="label">Your Argument</span></div>
+    <div class="step" data-step="4"><span class="num">4</span><span class="label">Review</span></div>
+  </div>
+
+  <main>
+
+    <!-- ══════════════ SCREEN 1: COVER ══════════════ -->
+    <section class="screen active" id="screen-1">
+      <div class="cover">
+        <div class="tab">Case File</div>
+        <div class="stamp-corner">For Course Use</div>
+        <div class="cover-body">
+          <p class="case-no">Case No. 2026&ndash;CR&ndash;0614 &nbsp;&middot;&nbsp; Sentencing Hearing Pending</p>
+          <h2>State v. Avery Coleman</h2>
+          <p class="charge">Charge: Residential Burglary &mdash; Felony, Severity Level V &nbsp;&middot;&nbsp; Plea: Guilty</p>
+          <p class="lead">In a few minutes, you'll be assigned one of four roles in this sentencing decision &mdash; a judge, a defense attorney, a victim advocate, or a corrections officer. Before that happens, open the case file and read everything inside. Every role works from the same facts; what differs is the lens each person brings to them.</p>
+          <button class="btn" onclick="goToScreen(2)">Open Case File &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ SCREEN 2: CASE FILE ══════════════ -->
+    <section class="screen" id="screen-2">
+      <div class="legal-pad">
+        <h2>State v. Avery Coleman</h2>
+        <p class="case-no">Case No. 2026&ndash;CR&ndash;0614 &mdash; Residential Burglary, Severity Level V</p>
+
+        <div class="doc-section">
+          <h3>Facts of the Case</h3>
+          <p>For one week in March, the Whitfield family was away on a planned trip. Avery Coleman, a 26-year-old neighbor who had house-sat for the Whitfields on two prior occasions and knew where they kept a spare key, entered the home without permission. Avery took a laptop computer, a flat-screen television, and a small jewelry box containing several pieces of jewelry, including a ring that had belonged to Mrs. Whitfield's grandmother.</p>
+          <p style="margin-top:8px;">Two weeks later, police traced the laptop and television to a local pawn shop and identified Avery from the shop's records. Avery was arrested and admitted to taking the items, stating that they had been sold to cover rent and a missed child support payment. The laptop and television were recovered undamaged. The jewelry box was also recovered, but the grandmother's ring had been pawned separately and was returned with a small stone missing from its setting; it has since been repaired, but the family reports it "doesn't look the same."</p>
+          <p style="margin-top:8px;">No one was home during the offense, and no physical confrontation occurred. Avery has pleaded guilty to one count of residential burglary.</p>
+        </div>
+
+        <div class="doc-section">
+          <h3>Criminal History</h3>
+          <p>Four years ago, Avery was convicted of felony theft (shoplifting merchandise above the felony threshold) and was sentenced to two years of probation, which Avery completed successfully, including full restitution. This is Avery's only prior felony conviction. Under the relevant sentencing guidelines, this gives Avery a <strong>criminal history score of 1</strong>.</p>
+        </div>
+
+        <div class="doc-section">
+          <h3>Presentence Investigation (PSI) Summary</h3>
+          <p>Avery, 26, was employed at a manufacturing plant until it closed eight months ago. Two years ago, Avery sustained a workplace back injury and was prescribed opioid pain medication; Avery reports the prescription ran out before the pain did, and that this is when substance use "became a problem." Avery shares custody of a four-year-old child, with the child three days a week.</p>
+          <p style="margin-top:8px;">Since the arrest, Avery has voluntarily attended an outpatient substance use treatment program twice weekly for the past two months, with consistent attendance documented by the program. The program's counselor has submitted a letter stating that a more intensive treatment track (meeting more frequently) has an opening, and that Avery has "shown genuine engagement" so far. Avery has no history of violent offenses.</p>
+        </div>
+
+        <div class="doc-section">
+          <h3>Victim Impact Statement (excerpt, submitted by the Whitfield family)</h3>
+          <blockquote>"We've lived in this neighborhood for thirty years. We trusted Avery enough to give them a key to our home. That's what makes this hard &mdash; it's not just what was taken, it's that someone we knew did this while we were away, and we didn't find out until we got home and the house felt different. The ring that was damaged belonged to my grandmother, and it doesn't matter how well it's repaired &mdash; it's not the same ring anymore. We're not asking the court for any particular sentence. We just want to feel safe in our home again, and we want Avery to understand what this cost us &mdash; not just in dollars."</blockquote>
+        </div>
+
+        <div class="doc-section">
+          <h3>Sentencing Guidelines Note</h3>
+          <p>Residential burglary is classified as <strong>Severity Level V</strong> on the state's sentencing guidelines grid (similar to the grid shown as Table 9.1 in your textbook). With a criminal history score of 1, the presumptive sentence is in the range of:</p>
+          <p class="guideline-box">approximately <strong>20&ndash;26 months in prison</strong></p>
+          <p style="margin-top:8px;">The guidelines also permit the court to <strong>stay</strong> the sentence &mdash; meaning impose probation with conditions instead of prison &mdash; if the court finds substantial and compelling reasons to depart from the presumptive range.</p>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goToScreen(1)">&larr; Back</button>
+        <button class="btn" onclick="assignRole()">Receive Your Assignment &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ══════════════ SCREEN 3: ASSIGNMENT + PROMPTS ══════════════ -->
+    <section class="screen" id="screen-3">
+
+      <div class="assignment-wrap">
+        <p class="assigned-label">Your Assigned Role</p>
+        <div class="stamp" id="roleStamp">
+          <span class="role-title" id="roleTitle">&mdash;</span>
+          <span class="role-sub">Assigned for this activity</span>
+        </div>
+      </div>
+
+      <div class="role-brief" id="roleBrief">
+        <h3 id="roleBriefTitle"></h3>
+        <p id="roleBriefText"></p>
+      </div>
+
+      <details class="recap">
+        <summary>Case file recap (click to expand)</summary>
+        <div class="recap-body">
+          <p><strong>State v. Avery Coleman</strong> &mdash; Residential Burglary, Severity Level V, criminal history score 1. Avery entered a trusted neighbor's home while they were away and took electronics and jewelry, later recovered (one ring damaged). PSI notes job loss, opioid use following a workplace injury, two months of voluntary treatment, and shared custody of a young child. The Whitfield family's impact statement asks to feel safe again and for Avery to understand the cost &mdash; without naming a preferred sentence. Guideline range: 20&ndash;26 months in prison, with probation available as a departure if the court finds substantial and compelling reasons.</p>
+        </div>
+      </details>
+
+      <!-- PROMPT 1 -->
+      <div class="prompt">
+        <p class="prompt-num">Prompt 1 of 3</p>
+        <h3>Argue Your Position</h3>
+        <p class="helper">From your assigned role's perspective: what sentence do you support for Avery Coleman &mdash; the presumptive guideline range (20&ndash;26 months in prison), probation with conditions, or something else? Make your case using specific details from the case file, and name the theory or goal of punishment that grounds your reasoning. Aim for at least 75 words.</p>
+        <textarea id="prompt1" placeholder="Type your argument here..." oninput="updateCount('prompt1', 75)"></textarea>
+        <span class="word-count" id="count1">0 words &mdash; aim for at least 75</span>
+      </div>
+
+      <!-- PROMPT 2 -->
+      <div class="prompt">
+        <p class="prompt-num">Prompt 2 of 3</p>
+        <h3>Name the Goal</h3>
+        <p class="helper">Which goal of sentencing does your position prioritize?</p>
+        <select id="goalSelect" onchange="updateGoalState()">
+          <option value="">-- Select a goal --</option>
+          <option value="Retribution">Retribution</option>
+          <option value="Incapacitation">Incapacitation</option>
+          <option value="Specific Deterrence">Specific Deterrence</option>
+          <option value="General Deterrence">General Deterrence</option>
+          <option value="Rehabilitation">Rehabilitation</option>
+          <option value="Restoration">Restoration</option>
+        </select>
+        <p class="helper" style="margin-bottom:8px;">In a sentence or two, explain how your recommended sentence serves this goal.</p>
+        <textarea id="prompt2b" style="min-height:70px;" placeholder="Type your explanation here..." oninput="updateCount('prompt2b', 15)"></textarea>
+        <span class="word-count" id="count2b">0 words &mdash; aim for at least 15</span>
+      </div>
+
+      <!-- PROMPT 3 -->
+      <div class="prompt">
+        <p class="prompt-num">Prompt 3 of 3</p>
+        <h3>Step Outside Your Role</h3>
+        <p class="helper">Set your assigned role aside. Which sentence do you personally believe is most just for this case, and why? Which theoretical framework from this week's reading supports your own position? If your personal view differs from the argument you made above, name what changed. Aim for at least 75 words.</p>
+        <textarea id="prompt3" placeholder="Type your reflection here..." oninput="updateCount('prompt3', 75)"></textarea>
+        <span class="word-count" id="count3">0 words &mdash; aim for at least 75</span>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goToScreen(2)">&larr; Back to Case File</button>
+        <button class="btn" id="toReviewBtn" disabled onclick="buildSummary()">Review &amp; Submit &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ══════════════ SCREEN 4: REVIEW ══════════════ -->
+    <section class="screen" id="screen-4">
+      <div class="review-card">
+        <h2>Your Submission Summary</h2>
+        <div class="role-pill" id="reviewRolePill"></div>
+        <p style="margin: 0 0 10px 0; font-size: 14.5px; color: var(--ink-soft);">Copy this summary into the Canvas text submission box, or take a screenshot of this screen &mdash; check the assignment page for which your instructor wants.</p>
+        <textarea id="summaryOutput" readonly></textarea>
+        <div style="margin-top: 14px;">
+          <button class="btn" onclick="copySummary()">Copy Summary</button>
+          <span class="copy-confirm" id="copyConfirm">Copied to clipboard &#10003;</span>
+        </div>
+      </div>
+
+      <div class="submission-note">
+        <strong>Next step:</strong> This activity is the first part of the Corrections Scenario assignment. Submit your summary now for this week's engagement activity credit &mdash; the full assignment (due next week) will build on the position you argued here.
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goToScreen(3)">&larr; Back to Edit</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  var ROLES = [
+    {
+      key: 'judge',
+      title: 'The Judge',
+      sub: 'Applying Sentencing Guidelines',
+      color: 'var(--judge)',
+      bg: 'var(--judge-bg)',
+      brief: "You are the judge in this case. You have the full case file: the facts, Avery's criminal history, the PSI summary, the victim impact statement, and the sentencing guidelines range. Your job is to decide on a sentence \u2014 either the presumptive guideline range (20\u201326 months in prison) or a downward departure to probation with specific conditions \u2014 and to explain, on the record, why the case file does or doesn't provide \u201csubstantial and compelling reasons\u201d to depart from the guidelines."
+    },
+    {
+      key: 'defense',
+      title: 'The Defense Attorney',
+      sub: 'Representing Avery Coleman',
+      color: 'var(--defense)',
+      bg: 'var(--defense-bg)',
+      brief: "You represent Avery Coleman. Avery has pleaded guilty, so your job at sentencing isn't to dispute the facts \u2014 it's to advocate for the most favorable outcome the facts can support. Review the PSI summary closely: it contains the strongest material available for your argument. Your job is to make the case for a specific sentence that serves your client's interests while staying grounded in the facts of the case."
+    },
+    {
+      key: 'victim',
+      title: 'The Victim Advocate',
+      sub: 'Representing the Whitfield Family',
+      color: 'var(--victim)',
+      bg: 'var(--victim-bg)',
+      brief: "You represent the interests of the Whitfield family in this sentencing decision. Read their victim impact statement carefully \u2014 notice what they're asking for, and what they explicitly say they're <em>not</em> asking for. Your job is to advocate for an outcome that addresses what the Whitfields actually need, which may or may not be the harshest possible sentence."
+    },
+    {
+      key: 'corrections',
+      title: 'The Corrections Officer',
+      sub: 'Probation &amp; Institutional Perspective',
+      color: 'var(--corrections)',
+      bg: 'var(--corrections-bg)',
+      brief: "You're a corrections professional asked to weigh in before sentencing. Your perspective combines two questions: what would each possible sentence actually look like in practice (for supervision, programming, and Avery's circumstances), and what does the research on \u201cwhat works\u201d in corrections suggest about which option is more likely to reduce the chance Avery reoffends? Your job is to ground the sentencing decision in operational reality."
+    }
+  ];
+
+  var currentRole = null;
+
+  function goToScreen(n) {
+    var screens = document.querySelectorAll('.screen');
+    for (var i = 0; i < screens.length; i++) {
+      screens[i].classList.remove('active');
+    }
+    document.getElementById('screen-' + n).classList.add('active');
+
+    var steps = document.querySelectorAll('.progress .step');
+    for (var j = 0; j < steps.length; j++) {
+      var step = steps[j];
+      var stepNum = parseInt(step.getAttribute('data-step'), 10);
+      step.classList.remove('active');
+      step.classList.remove('done');
+      if (stepNum === n) {
+        step.classList.add('active');
+      } else if (stepNum < n) {
+        step.classList.add('done');
+      }
+    }
+
+    window.scrollTo(0, 0);
+  }
+
+  function assignRole() {
+    var idx = Math.floor(Math.random() * ROLES.length);
+    currentRole = ROLES[idx];
+
+    var titleEl = document.getElementById('roleTitle');
+    titleEl.textContent = currentRole.title;
+
+    var stampEl = document.getElementById('roleStamp');
+    stampEl.style.setProperty('--role-color', currentRole.color);
+    document.documentElement.style.setProperty('--role-color', currentRole.color);
+    document.documentElement.style.setProperty('--role-bg', currentRole.bg);
+
+    document.getElementById('roleBriefTitle').textContent = currentRole.title + ' \u2014 ' + currentRole.sub.replace('&amp;', '&');
+    document.getElementById('roleBriefText').innerHTML = currentRole.brief;
+
+    // restart stamp animation
+    stampEl.style.animation = 'none';
+    requestAnimationFrame(function() {
+      stampEl.style.animation = '';
+    });
+
+    goToScreen(3);
+  }
+
+  function wordCount(str) {
+    return str.trim().length === 0 ? 0 : str.trim().split(/\s+/).length;
+  }
+
+  function updateCount(id, min) {
+    var val = document.getElementById(id).value;
+    var n = wordCount(val);
+    var countEl = document.getElementById('count' + id.replace('prompt', ''));
+    countEl.textContent = n + ' word' + (n === 1 ? '' : 's') + ' \u2014 aim for at least ' + min;
+    if (n >= min) countEl.classList.add('met'); else countEl.classList.remove('met');
+    checkReady();
+  }
+
+  function updateGoalState() {
+    checkReady();
+  }
+
+  function checkReady() {
+    var p1 = wordCount(document.getElementById('prompt1').value) >= 75;
+    var p2b = wordCount(document.getElementById('prompt2b').value) >= 15;
+    var goal = document.getElementById('goalSelect').value !== '';
+    var p3 = wordCount(document.getElementById('prompt3').value) >= 75;
+    document.getElementById('toReviewBtn').disabled = !(p1 && p2b && goal && p3);
+  }
+
+  function buildSummary() {
+    var pill = document.getElementById('reviewRolePill');
+    pill.textContent = currentRole.title;
+    pill.style.color = currentRole.color;
+    pill.style.borderColor = currentRole.color;
+
+    var p1 = document.getElementById('prompt1').value.trim();
+    var goal = document.getElementById('goalSelect').value;
+    var p2b = document.getElementById('prompt2b').value.trim();
+    var p3 = document.getElementById('prompt3').value.trim();
+
+    var summary =
+      'CRJU 1000 \u2014 Week 6 Engagement Activity\n' +
+      'Corrections Scenario: Sentencing Perspectives\n' +
+      'Case: State v. Avery Coleman (2026\u2013CR\u20130614)\n' +
+      'Assigned Role: ' + currentRole.title + '\n' +
+      '\n' +
+      '----------------------------------------\n' +
+      '1. ARGUMENT (from assigned role)\n' +
+      '----------------------------------------\n' +
+      p1 + '\n' +
+      '\n' +
+      '----------------------------------------\n' +
+      '2. SENTENCING GOAL PRIORITIZED: ' + goal + '\n' +
+      '----------------------------------------\n' +
+      p2b + '\n' +
+      '\n' +
+      '----------------------------------------\n' +
+      '3. PERSONAL REFLECTION\n' +
+      '----------------------------------------\n' +
+      p3 + '\n';
+
+    document.getElementById('summaryOutput').value = summary;
+    goToScreen(4);
+  }
+
+  function copySummary() {
+    var ta = document.getElementById('summaryOutput');
+    var confirmEl = document.getElementById('copyConfirm');
+
+    function showConfirm() {
+      confirmEl.classList.add('show');
+      setTimeout(function() { confirmEl.classList.remove('show'); }, 2200);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ta.value).then(showConfirm).catch(function() {
+        ta.select();
+        document.execCommand('copy');
+        showConfirm();
+      });
+    } else {
+      ta.select();
+      document.execCommand('copy');
+      showConfirm();
+    }
+  }
+</script>
+</body>
+</html>
